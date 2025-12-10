@@ -24,7 +24,9 @@ public class PhoneBook {
     }
 
     public void printAllNames() {
-        System.out.println("Hello world!");
+        for (String name : names) {
+            System.out.println(name);
+        }
     }
 
 }
