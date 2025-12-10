@@ -1,6 +1,18 @@
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
+
 public class PhoneBook {
 
+    private final Map<String, String> nameToNumber = new HashMap<>();
+    private final Map<String, String> numberToName = new HashMap<>();
+    private final Set<String> names = new TreeSet<>();
+
     public int add(String name, String number) {
-        return 0;
+        nameToNumber.put(name, number);
+        numberToName.put(number, name);
+        names.add(name);
+        return names.size();
     }
 }
