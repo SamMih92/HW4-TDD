@@ -23,4 +23,8 @@ public class PhoneBook {
         return nameToNumber.get(name);
     }
 
+    public void printAllNames() {
+        System.out.println("Hello world!");
+    }
+
 }

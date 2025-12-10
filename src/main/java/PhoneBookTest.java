@@ -1,7 +1,9 @@
 import org.junit.Test;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNull;
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+
+import static org.junit.Assert.*;
 
 public class PhoneBookTest {
     @Test
@@ -33,6 +35,29 @@ public class PhoneBookTest {
 
         assertEquals("111", book.findByName("Alice"));
         assertNull(book.findByName("Bob"));
+    }
+
+    @Test
+    public void printAllNamesShouldPrintSorted() {
+        PhoneBook book = new PhoneBook();
+        book.add("Charlie", "333");
+        book.add("Alice", "111");
+        book.add("Bob", "222");
+
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        PrintStream originalOut = System.out;
+        System.setOut(new PrintStream(out));
+
+        try {
+            book.printAllNames();
+        } finally {
+            System.setOut(originalOut);
+        }
+
+        String result = out.toString().trim();
+        String[] lines = result.split("\\R"); // разделяем по переводу строки
+
+        assertArrayEquals(new String[]{"Alice", "Bob", "Charlie"}, lines);
     }
 
 }
