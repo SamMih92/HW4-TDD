@@ -1,6 +1,7 @@
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNull;
 
 public class PhoneBookTest {
     @Test
@@ -13,4 +14,16 @@ public class PhoneBookTest {
         assertEquals(1, count1);
         assertEquals(2, count2);
     }
+
+    @Test
+    public void findByNumberShouldReturnName() {
+        PhoneBook book = new PhoneBook();
+        book.add("Alice", "111");
+        book.add("Bob", "222");
+
+        assertEquals("Alice", book.findByNumber("111"));
+        assertEquals("Bob", book.findByNumber("222"));
+        assertNull(book.findByNumber("333"));
+    }
+    
 }

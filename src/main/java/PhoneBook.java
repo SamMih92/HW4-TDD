@@ -15,4 +15,7 @@ public class PhoneBook {
         names.add(name);
         return names.size();
     }
+    public String findByNumber(String number) {
+        return null;
+    }
 }
